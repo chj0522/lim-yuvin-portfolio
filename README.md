@@ -112,7 +112,7 @@ Remove-Item Env:PHOTOS_ONLY
 페이지 제목·설명, canonical URL, 검색 허용 메타 태그, Open Graph 정보, 인물 프로필 구조화 데이터를 설정했습니다. 사이트맵은 [sitemap.xml](https://chj0522.github.io/lim-yuvin-portfolio/sitemap.xml)입니다. 설정과 사이트맵 제출만으로 검색 노출이나 순위가 보장되지는 않습니다.
 
 1. [Google Search Console](https://search.google.com/search-console/welcome)에서 **URL 접두어** 속성으로 `https://chj0522.github.io/lim-yuvin-portfolio/`를 추가합니다.
-2. **HTML 태그** 방식으로 발급받은 `google-site-verification` 메타 태그를 `index.html`의 `<head>`에 추가하고 배포한 뒤 소유권을 확인합니다. 발급받은 태그는 이후에도 유지합니다.
+2. **HTML 파일** 방식의 인증 파일 `google699f1f73c15e9ad6.html`을 배포에 포함했습니다. 배포 후 Search Console에서 **확인**을 누릅니다. 소유권 유지를 위해 인증 파일은 삭제하지 않습니다.
 3. **Sitemaps**에 `sitemap.xml`을 제출합니다.
 4. **URL 검사**에서 사이트 주소를 검사하고 **색인 생성 요청**을 선택합니다.
 
