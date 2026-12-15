@@ -1,19 +1,74 @@
 const $ = (selector) => document.querySelector(selector);
+// Live Server commonly opens a numeric loopback address. Use one consistent
+// development hostname; YouTube may apply different embed restrictions to IPs.
+if (['127.0.0.1', '[::1]'].includes(location.hostname)) {
+  const localURL = new URL(location.href);
+  localURL.hostname = 'localhost';
+  location.replace(localURL.href);
+}
 const dialog = $('#player');
 let previousFocus;
+let youtubePlayer;
+let apiPromise;
+let playbackTimer;
+let playbackSession = 0;
+const status = $('#player-status');
+function showPlayerStatus(message = '') { status.textContent = message; status.hidden = !message; }
+function loadPlayerAPI() {
+  if (window.YT?.Player) return Promise.resolve(window.YT);
+  if (!apiPromise) apiPromise = new Promise((resolve, reject) => {
+    const timeout = setTimeout(() => reject(Error('YouTube API timeout')), 12000);
+    window.onYouTubeIframeAPIReady = () => { clearTimeout(timeout); resolve(window.YT); };
+    const script = document.createElement('script'); script.src = 'https://www.youtube.com/iframe_api';
+    script.onerror = () => { clearTimeout(timeout); reject(Error('YouTube API unavailable')); };
+    document.head.append(script);
+  }).catch(error => { apiPromise = undefined; throw error; });
+  return apiPromise;
+}
+function playbackError(code) {
+  const messages = {
+    2: '영상 주소를 확인할 수 없습니다.',
+    5: '브라우저에서 영상을 재생하지 못했습니다.',
+    100: '영상이 삭제되었거나 비공개로 전환되었습니다.',
+    101: '이 영상은 외부 사이트에서의 재생이 제한되어 있습니다.',
+    150: '이 영상은 외부 사이트에서의 재생이 제한되어 있습니다.',
+    153: '사이트 출처 정보를 확인하지 못했습니다. 브라우저의 추적 방지 또는 확장 프로그램 설정을 확인해 주세요.'
+  };
+  showPlayerStatus(`${messages[code] || '영상을 재생하지 못했습니다.'} YouTube에서 직접 볼 수 있습니다. (오류 ${code})`);
+}
 $('#year').textContent = new Date().getFullYear();
 function closePlayer() { dialog.close(); }
 $('#close-player').addEventListener('click', closePlayer);
 dialog.addEventListener('click', e => { if (e.target === dialog) { const r = dialog.getBoundingClientRect(); if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closePlayer(); } });
-dialog.addEventListener('close', () => { $('#player-frame').replaceChildren(); document.body.classList.remove('modal-open'); previousFocus?.focus(); });
+dialog.addEventListener('close', () => {
+  playbackSession++; clearTimeout(playbackTimer); youtubePlayer?.destroy(); youtubePlayer = undefined;
+  $('#player-frame').replaceChildren(); showPlayerStatus(); document.body.classList.remove('modal-open'); previousFocus?.focus();
+});
 function openPlayer(video, button) {
   previousFocus = button;
   $('#player-title').textContent = video.title;
   $('#youtube-link').href = `https://www.youtube.com/watch?v=${video.id}`;
   const frame = document.createElement('iframe');
-  frame.src = `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0`;
+  const session = ++playbackSession;
+  const params = new URLSearchParams({ autoplay: '1', rel: '0', playsinline: '1', enablejsapi: '1', origin: location.origin });
+  frame.id = 'youtube-embed'; frame.referrerPolicy = 'strict-origin-when-cross-origin';
+  frame.src = `https://www.youtube-nocookie.com/embed/${video.id}?${params}`;
   frame.title = video.title; frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; frame.allowFullscreen = true;
   $('#player-frame').replaceChildren(frame); dialog.showModal(); document.body.classList.add('modal-open');
+  showPlayerStatus();
+  playbackTimer = setTimeout(() => {
+    if (session === playbackSession && dialog.open) showPlayerStatus('영상 로딩이 지연되고 있습니다. 재생 버튼을 누르거나 YouTube에서 직접 봐 주세요.');
+  }, 15000);
+  loadPlayerAPI().then(YT => {
+    if (session !== playbackSession || !dialog.open) return;
+    youtubePlayer = new YT.Player(frame, { events: {
+      onError: event => { if (session === playbackSession) { clearTimeout(playbackTimer); playbackError(event.data); } },
+      onStateChange: event => { if (session === playbackSession && event.data === YT.PlayerState.PLAYING) { clearTimeout(playbackTimer); showPlayerStatus(); } },
+      onAutoplayBlocked: () => { if (session === playbackSession) { clearTimeout(playbackTimer); showPlayerStatus('자동 재생이 차단되었습니다. 영상의 재생 버튼을 눌러 주세요.'); } }
+    } });
+  }).catch(() => {
+    if (session === playbackSession && dialog.open) { clearTimeout(playbackTimer); showPlayerStatus('재생 상태를 확인할 수 없습니다. 영상의 재생 버튼을 누르거나 YouTube에서 직접 봐 주세요.'); }
+  });
 }
 async function loadFilms() {
   try {

@@ -5,6 +5,7 @@
   <title>LIM YUVIN — Films & Photographs</title>
   <meta name="description" content="임유빈의 영상과 사진. LIM YUVIN — a collection of films, places, and moments.">
   <meta name="theme-color" content="#eae8e2">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/app.js" defer></script>
 </head>
@@ -14,9 +15,13 @@
     <section class="intro" aria-labelledby="title"><div class="intro-top"><span>FILMS & PHOTOGRAPHS</span><span>시선이 머무는 순간들</span></div><h1 id="title">LIM YUVIN<span class="title-dot">.</span></h1><div class="intro-bottom"><p>Finding stories<br>in the ordinary.</p><p class="intro-korean">익숙한 풍경 속, 새로운 시선.<br>영상과 사진으로 기록한 순간들.</p><a href="#work" class="explore">EXPLORE THE WORK <span>↓</span></a></div></section>
     <section id="work" aria-labelledby="work-title"><div class="section-heading"><h2 id="work-title">Selected films</h2><span>01 — MOTION</span><div class="view-toggle" aria-label="보기 방식"><button class="selected" data-view="grid" aria-pressed="true">Grid</button><span>/</span><button data-view="list" aria-pressed="false">Index</button></div></div><div id="films" class="films" aria-live="polite"><p>영상 목록을 불러오고 있습니다.</p></div><a class="channel-link" href="https://www.youtube.com/@Imyourglow/videos" target="_blank" rel="noopener">THE COMPLETE COLLECTION ON YOUTUBE <span>↗</span></a></section>
     <section id="photographs" aria-labelledby="photos-title"><div class="section-heading"><h2 id="photos-title">Still moments</h2><span>02 — PHOTOGRAPHY</span><span>개인 사진 기록</span></div><div id="photos" class="photos"></div><div id="photo-empty" class="photo-empty"><span class="frame-corner">+</span><div class="empty-art" aria-hidden="true">[ &nbsp; STILL &nbsp; ]</div><p>A space for the moments between.</p><span>곧, 이곳에 사진으로 기록한 순간들이 채워집니다.</span><span class="frame-corner bottom">+</span></div></section>
-    <section id="about" class="about"><span class="eyebrow">03 — BEHIND THE LENS</span><div><h2>Every frame,<br>a little closer.</h2><p>임유빈 <span>/ LIM YUVIN</span></p><p class="about-copy">여행지의 낯선 공기부터 일상의 작은 표정까지.<br>마음에 남은 장면들을 영상과 사진으로 담습니다.</p><a href="https://www.youtube.com/@Imyourglow" target="_blank" rel="noopener">LET’S CONNECT ON YOUTUBE ↗</a></div><span class="about-mark" aria-hidden="true">ly.</span></section>
+    <section id="about" class="about"><span class="eyebrow">03 — BEHIND THE LENS</span><div><h2>Every frame,<br>a little closer.</h2><p>임유빈 <span>/ LIM YUVIN</span></p><p class="about-copy">여행지의 낯선 공기부터 일상의 작은 표정까지.<br>마음에 남은 장면들을 영상과 사진으로 담습니다.</p><div class="contact-links" aria-label="Social and collaboration">
+      <a href="https://www.youtube.com/@Imyourglow" target="_blank" rel="noopener">YOUTUBE &#8599;</a>
+      <a href="https://www.instagram.com/yuvin_lim/" target="_blank" rel="noopener">INSTAGRAM &middot; @yuvin_lim &#8599;</a>
+      <a class="collaboration-link" href="mailto:yuvin02@naver.com?subject=Collaboration%20proposal">&#54801;&#50629; &#51228;&#50504; &middot; yuvin02@naver.com &#8599;</a>
+    </div></div><span class="about-mark" aria-hidden="true">ly.</span></section>
   </main>
   <footer><a href="#">LIM YUVIN</a><span>© <span id="year"></span> · ALL MOMENTS RESERVED.</span><a href="#">BACK TO TOP ↑</a></footer>
-  <dialog id="player"><div class="player-bar"><span id="player-title"></span><button id="close-player" aria-label="영상 닫기">CLOSE ×</button></div><div id="player-frame"></div><a id="youtube-link" target="_blank" rel="noopener">YouTube에서 보기 ↗</a></dialog>
+  <dialog id="player"><div class="player-bar"><span id="player-title"></span><button id="close-player" aria-label="영상 닫기">CLOSE ×</button></div><div id="player-frame"></div><p id="player-status" role="status" hidden></p><a id="youtube-link" target="_blank" rel="noopener">재생이 안 되면 YouTube에서 보기 ↗</a></dialog>
 </body>
 </html>
