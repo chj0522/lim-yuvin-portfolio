@@ -107,6 +107,17 @@ Remove-Item Env:PHOTOS_ONLY
 
 ## 참고
 
+### Google 검색 등록
+
+페이지 제목·설명, canonical URL, 검색 허용 메타 태그, Open Graph 정보, 인물 프로필 구조화 데이터를 설정했습니다. 사이트맵은 [sitemap.xml](https://chj0522.github.io/lim-yuvin-portfolio/sitemap.xml)입니다. 설정과 사이트맵 제출만으로 검색 노출이나 순위가 보장되지는 않습니다.
+
+1. [Google Search Console](https://search.google.com/search-console/welcome)에서 **URL 접두어** 속성으로 `https://chj0522.github.io/lim-yuvin-portfolio/`를 추가합니다.
+2. **HTML 파일** 방식의 인증 파일 `google699f1f73c15e9ad6.html`을 배포에 포함했습니다. 배포 후 Search Console에서 **확인**을 누릅니다. 소유권 유지를 위해 인증 파일은 삭제하지 않습니다.
+3. **Sitemaps**에 `sitemap.xml`을 제출합니다.
+4. **URL 검사**에서 사이트 주소를 검사하고 **색인 생성 요청**을 선택합니다.
+
+이 저장소의 `robots.txt`는 프로젝트 경로에 배포됩니다. Google이 읽는 위치는 호스트 루트인 `https://chj0522.github.io/robots.txt`이므로 프로젝트 파일만으로 크롤링 정책을 제어할 수 없습니다. 호스트 루트는 별도로 관리해야 하며, 이 사이트맵은 Search Console에서 직접 제출하세요. Search Console 소유권 확인 및 색인 요청은 별도 계정 작업입니다.
+
 [Salomon Ligthelm](https://ligthelm.work/)의 영상 중심 구성과 절제된 내비게이션을 참고하여 별도 디자인으로 제작했습니다.
 
 - [YouTube 임베드 안내](https://support.google.com/youtube/answer/171780)
