@@ -10,6 +10,18 @@ python -m http.server 8000
 
 브라우저에서 http://localhost:8000 에 접속하세요. HTML 파일을 직접 더블 클릭하면 JSON을 읽을 수 없으므로 로컬 서버를 사용합니다.
 
+VS Code에서는 `index.html`을 우클릭 → **Open with Live Server**로 테스트할 수 있습니다. 숫자 IP 주소에서 일부 영상의 YouTube 오류 150이 관찰되어, `127.0.0.1` 또는 `[::1]`로 열면 같은 포트·경로의 `localhost`로 자동 이동합니다. 실제 접속한 주소를 YouTube 플레이어의 origin으로 사용하며, GitHub Pages 주소에서는 이동하지 않습니다.
+
+## 정적 배포와 영상 재생
+
+GitHub Pages에서 HTML·CSS·JavaScript·JSON 파일만으로 서비스합니다. 방문자가 localhost를 실행하거나 Python을 설치할 필요는 없습니다. 영상 자동 수집은 GitHub Actions에서 배포 전에 실행되고, 방문자의 브라우저는 만들어진 JSON 목록과 YouTube 임베드를 읽습니다.
+
+`file://`로 HTML을 직접 열면 브라우저가 JSON 요청을 막거나 YouTube에 출처 정보를 보내지 못할 수 있습니다. 정적 배포는 HTTPS 호스팅을 뜻하며, HTML 더블 클릭 실행과 다릅니다.
+
+플레이어는 `strict-origin-when-cross-origin` 정책으로 실제 사이트의 출처를 보내며 현재 접속 주소를 `origin`으로 전달합니다. 오류 153은 출처 정보 누락, 101/150은 외부 재생 제한, 100은 삭제/비공개 영상에 해당합니다. 이 경우 안내와 YouTube 바로 보기 링크를 표시합니다. 자동 재생 차단 시 영상의 재생 버튼을 눌러 주세요. 브라우저 확장 프로그램·네트워크 차단·영상 소유자의 재생 제한은 사이트 코드로 해제할 수 없습니다.
+
+참고: [YouTube 임베드 요구 사항](https://support.google.com/youtube/answer/171780), [YouTube Player API](https://developers.google.com/youtube/iframe_api_reference), [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages).
+
 ## GitHub Pages 배포
 
 1. GitHub에서 공개 저장소 `lim-yuvin-portfolio`를 만듭니다.
