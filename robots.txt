@@ -1,0 +1,7 @@
+# Project copy: robots.txt is only effective at the hostname root.
+# For this host Google reads https://chj0522.github.io/robots.txt.
+# Submit the sitemap below directly in Google Search Console.
+User-agent: *
+Allow: /lim-yuvin-portfolio/
+
+Sitemap: https://chj0522.github.io/lim-yuvin-portfolio/sitemap.xml
