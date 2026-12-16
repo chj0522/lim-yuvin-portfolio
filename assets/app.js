@@ -112,4 +112,26 @@ document.querySelectorAll('[data-view]').forEach(button => button.addEventListen
   $('#films').classList.toggle('index', button.dataset.view === 'list');
   document.querySelectorAll('[data-view]').forEach(item => { const active = item === button; item.classList.toggle('selected', active); item.setAttribute('aria-pressed', active); });
 }));
+async function loadHistory(column) {
+  const list = column.querySelector('.history-list');
+  const message = column.querySelector('.history-status');
+  try {
+    const response = await fetch(column.dataset.history, { cache: 'no-cache' });
+    if (!response.ok) throw Error('History unavailable');
+    const lines = (await response.text()).split(/\r?\n/)
+      .map(line => line.trim()).filter(line => line && !line.startsWith('#'));
+    const entries = lines.map(line => {
+      const item = document.createElement('li');
+      item.textContent = line;
+      return item;
+    });
+    list.replaceChildren(...entries);
+    message.textContent = '아직 등록된 내역이 없습니다.';
+    message.hidden = entries.length > 0;
+  } catch {
+    message.textContent = '내역을 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.';
+    message.hidden = false;
+  }
+}
 loadFilms(); loadPhotos();
+document.querySelectorAll('[data-history]').forEach(loadHistory);
