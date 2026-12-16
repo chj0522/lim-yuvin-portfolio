@@ -88,6 +88,8 @@ Remove-Item Env:PHOTOS_ONLY
 
 TXT 파일을 수정한 뒤 배포하면 화면에 반영됩니다. 사진·영상 목록 갱신 스크립트를 실행할 필요는 없습니다.
 
+배포 시 `scripts/build_site.py`가 TXT 내역을 HTML에도 포함하므로 JavaScript가 실행되기 전에도 표시됩니다. CSS·JavaScript 주소에는 파일 내용에 따른 버전이 붙어 이전 파일이 캐시에 남는 문제를 줄입니다. 배포 직후 이전 화면이 보이면 강력 새로고침(`Ctrl+Shift+R`)으로 최신 HTML을 받아 주세요.
+
 ## 수정 및 배포
 
 사이트는 [GitHub Pages](https://chj0522.github.io/lim-yuvin-portfolio/)에서 정적으로 서비스합니다. 위의 바로가기 링크로 접속할 수 있습니다.
